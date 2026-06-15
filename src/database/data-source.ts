@@ -1,4 +1,4 @@
-import `dotenv/config`;
+import 'dotenv/config';
 import { DataSource, DataSourceOptions } from 'typeorm';
 
 export const dataSourceOptions: DataSourceOptions = {
@@ -11,7 +11,7 @@ export const dataSourceOptions: DataSourceOptions = {
     migrations: [
         process.env.NODE_ENV === 'production' ? 'dist/database/migrations/*.js' : 'src/database/migrations/*.ts'
     ],
-    synchronize: false
+    synchronize: process.env.DB_SYNC === 'true'
 }
 
 export const AppDataSource = new DataSource(dataSourceOptions);
